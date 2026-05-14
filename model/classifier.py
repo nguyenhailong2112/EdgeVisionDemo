@@ -12,6 +12,17 @@ from torchvision import models
 from pathlib import Path
 import torch.nn.functional as F
 
+class CosineLinear(nn.Module):
+    def __init__(self, feat_dim, num_classes, scale=10.0):
+        super().__init__()
+        self.num_classes = num_classes  # ← thêm dòng này
+        self.weight = nn.Parameter(torch.randn(num_classes, feat_dim))
+        self.scale = scale
+    def forward(self, x):
+        x = F.normalize(x, dim=1)
+        w = F.normalize(self.weight, dim=1)
+        return torch.matmul(x, w.t()) * self.scale
+
 class EdgeClassifier(nn.Module):
     def __init__(self, num_classes: int):
         super().__init__()
@@ -89,12 +100,28 @@ class EdgeClassifier(nn.Module):
         print(f"  Frozen    : {frozen:>10,}  ({frozen/total*100:.1f}%)")
 
     # ─── Save / Load ───────────────────────────────────────────────────────────
+    # def save(self, path: str, class_names: list, meta: dict = None):
+    #     """Save model + class_names + meta vào 1 file."""
+    #     torch.save({
+    #         "state_dict" : self.state_dict(),
+    #         "num_classes": self.head[-1].out_features,
+    #         "class_names": class_names,
+    #         "meta"       : meta or {},
+    #     }, path)
 
     def save(self, path: str, class_names: list, meta: dict = None):
-        """Save model + class_names + meta vào 1 file."""
+        # Lấy num_classes linh hoạt — hỗ trợ cả Linear lẫn CosineLinear
+        last_layer = self.head[-1]
+        if hasattr(last_layer, 'out_features'):
+            num_classes = last_layer.out_features          # Linear
+        elif hasattr(last_layer, 'num_classes'):
+            num_classes = last_layer.num_classes           # CosineLinear
+        else:
+            num_classes = len(class_names)                 # fallback
+
         torch.save({
             "state_dict" : self.state_dict(),
-            "num_classes": self.head[-1].out_features,
+            "num_classes": num_classes,
             "class_names": class_names,
             "meta"       : meta or {},
         }, path)

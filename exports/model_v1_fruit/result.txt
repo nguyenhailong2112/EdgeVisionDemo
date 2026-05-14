@@ -1,0 +1,88 @@
+                                                                                                                                      
+(test) C:\Users\Lenovo\Downloads\edge_vision_v2\edge_vision_v2>python scripts\train.py --data_dir ./dataset\dataset_fruit --epochs 30 --lr 1e-4 --unfreeze_from 10                                                                                                                            
+                                                                                                                                               
+=======================================================                                                                                        
+  EdgeVision V2 Trainer                                                                                                                        
+  Device  : cuda                                                                                                                               
+  Data    : ./dataset\dataset_fruit                                                                                                            
+  Epochs  : 30  |  LR: 0.0001  |  Patience: 10                                                                                                 
+=======================================================                                                                                        
+                                                                                                                                               
+  Classes (5): ['avocado', 'banana', 'cantaloupe', 'green-apple', 'red-apple']                                                                 
+  Train   : 52 ảnh                                                                                                                             
+  Val     : 27 ảnh                                                                                                                             
+                                                                                                                                               
+[Freeze] Backbone unfreeze từ layer 10 trở đi                                                                                                  
+                                                                                                                                               
+  Params:                                                                                                                                      
+  Total     :    929,893                                                                                                                       
+  Trainable :    647,525  (69.6%)                                                                                                              
+  Frozen    :    282,368  (30.4%)                                                                                                              
+                                                                                                                                               
+ Epoch | Train Loss | Train Acc | Val Loss | Val Acc |            |  Time                                                                      
+---------------------------------------------------------------------------                                                                    
+     1 |     1.5846 |     25.0% |   1.5082 |   25.9% | ← best ✓   | 18.3s                                                                      
+     2 |     1.4488 |     48.1% |   1.4060 |   29.6% | ← best ✓   | 16.4s                                                                      
+     3 |     1.3053 |     50.0% |   1.3179 |   48.1% | ← best ✓   | 13.5s                                                                      
+     4 |     1.2762 |     75.0% |   1.2416 |   55.6% | ← best ✓   | 20.6s                                                                      
+     5 |     1.1712 |     73.1% |   1.1631 |   70.4% | ← best ✓   | 12.0s                                                                      
+     6 |     1.1390 |     73.1% |   1.0910 |   81.5% | ← best ✓   | 12.4s                                                                      
+     7 |     1.0347 |     73.1% |   0.9837 |   85.2% | ← best ✓   | 14.7s                                                                      
+     8 |     1.0784 |     73.1% |   0.9297 |   88.9% | ← best ✓   | 15.5s                                                                      
+     9 |     0.9030 |     80.8% |   0.8597 |   88.9% |            | 16.6s                                                                      
+    10 |     0.7934 |     86.5% |   0.7904 |   88.9% |            | 19.3s                                                                      
+    11 |     0.7939 |     86.5% |   0.7424 |   92.6% | ← best ✓   | 11.6s                                                                      
+    12 |     0.8625 |     75.0% |   0.6847 |   92.6% |            | 14.4s                                                                      
+    13 |     0.7337 |     88.5% |   0.6177 |   92.6% |            | 11.9s                                                                      
+    14 |     0.7594 |     80.8% |   0.5727 |   96.3% | ← best ✓   | 17.5s                                                                      
+    15 |     0.6283 |     86.5% |   0.5114 |   96.3% |            | 13.4s                                                                      
+    16 |     0.6651 |     84.6% |   0.4693 |   92.6% |            | 15.4s                                                                      
+    17 |     0.7007 |     84.6% |   0.4383 |   92.6% |            | 15.4s                                                                      
+    18 |     0.7086 |     82.7% |   0.4123 |   92.6% |            | 15.4s                                                                      
+    19 |     0.5792 |     94.2% |   0.3980 |   92.6% |            | 12.5s                                                                      
+    20 |     0.5305 |     94.2% |   0.3823 |   92.6% |            | 15.5s                                                                      
+    21 |     0.5580 |     88.5% |   0.3681 |   92.6% |            | 15.5s                                                                      
+    22 |     0.6420 |     84.6% |   0.3506 |   92.6% |            | 13.3s                                                                      
+    23 |     0.5968 |     92.3% |   0.3336 |   92.6% |            | 18.0s                                                                      
+    24 |     0.6669 |     82.7% |   0.3216 |   92.6% |            | 16.5s                                                                      
+                                                                                                                                               
+[Early Stop] Val acc không tăng sau 10 epochs. Dừng tại epoch 24.                                                                              
+---------------------------------------------------------------------------                                                                    
+                                                                                                                                               
+[Done] Model saved → exports\model.pth                                                                                                         
+[Done] Best Val Acc: 96.3%                                                                                                                     
+                                                                                                                                
+(test) C:\Users\Lenovo\Downloads\edge_vision_v2\edge_vision_v2>python scripts\predict.py --model exports\model.pth --folder test_data\image_test_fruit                                                                                                                                        
+                                                                                                                                               
+Model   : exports\model.pth                                                                                                                    
+Classes : ['avocado', 'banana', 'cantaloupe', 'green-apple', 'red-apple']                                                                      
+Device  : cuda                                                                                                                                 
+Threshold: 50%                                                                                                                                 
+                                                                                                                                               
+Status File                                     Predict        Conf  Top classes                                                               
+------------------------------------------------------------------------------------------                                                     
+✓      avocado_1.jpg                            avocado      63.9%  avocado:64%  green-apple:17%  red-apple:9%  banana:6%  cantaloupe:5%       
+✓      avocado_2.jpg                            avocado      54.7%  avocado:55%  green-apple:22%  banana:12%  cantaloupe:7%  red-apple:5%      
+?      avocado_3.jpg                            avocado      30.3%  avocado:30%  green-apple:25%  cantaloupe:19%  banana:18%  red-apple:7%     
+?      avocado_4.jpg                            cantaloupe   46.7%  cantaloupe:47%  avocado:27%  green-apple:9%  red-apple:9%  banana:8%       
+✓      banana_1.jpg                             banana       77.8%  banana:78%  green-apple:14%  avocado:4%  cantaloupe:3%  red-apple:1%       
+✓      banana_2.jpg                             banana       66.0%  banana:66%  green-apple:17%  avocado:8%  cantaloupe:5%  red-apple:3%       
+✓      banana_3.jpg                             banana       87.6%  banana:88%  green-apple:5%  cantaloupe:3%  avocado:3%  red-apple:1%        
+?      banana_4.jpg                             banana       36.5%  banana:37%  green-apple:27%  avocado:16%  cantaloupe:13%  red-apple:7%     
+✓      cantaloupe _2.jpg                        cantaloupe   73.2%  cantaloupe:73%  avocado:15%  red-apple:5%  green-apple:5%  banana:2%       
+✓      cantaloupe_1.jpg                         cantaloupe   63.3%  cantaloupe:63%  avocado:16%  green-apple:8%  banana:6%  red-apple:6%       
+✓      cantaloupe_3.jpg                         cantaloupe   71.9%  cantaloupe:72%  avocado:14%  red-apple:6%  green-apple:5%  banana:3%       
+?      green_apple_1.jpg                        green-apple  40.8%  green-apple:41%  red-apple:21%  avocado:16%  banana:15%  cantaloupe:7%     
+?      green_apple_2.jpg                        green-apple  44.5%  green-apple:44%  red-apple:22%  banana:14%  avocado:12%  cantaloupe:7%     
+✓      green_apple_3.jpg                        green-apple  53.9%  green-apple:54%  banana:15%  red-apple:14%  avocado:13%  cantaloupe:5%     
+?      green_apple_4.jpg                        green-apple  45.1%  green-apple:45%  banana:19%  avocado:17%  red-apple:10%  cantaloupe:9%     
+?      green_apple_5.jpg                        green-apple  47.3%  green-apple:47%  avocado:23%  banana:17%  cantaloupe:6%  red-apple:6%      
+✓      red_apple_1.jpg                          red-apple    51.4%  red-apple:51%  cantaloupe:26%  avocado:18%  green-apple:3%  banana:2%      
+✓      red_apple_2.jpg                          red-apple    53.8%  red-apple:54%  cantaloupe:25%  avocado:16%  green-apple:3%  banana:2%      
+✓      red_apple_3.jpg                          red-apple    60.1%  red-apple:60%  avocado:19%  green-apple:10%  cantaloupe:8%  banana:3%      
+✓      red_apple_4.jpg                          red-apple    77.3%  red-apple:77%  cantaloupe:9%  avocado:7%  banana:4%  green-apple:3%        
+------------------------------------------------------------------------------------------                                                     
+Total: 20 ảnh | Above threshold (50%): 13/20                                                                                                   
+                                                                                                                                               
+                                                                                                                                               
+(test) C:\Users\Lenovo\Downloads\edge_vision_v2\edge_vision_v2>

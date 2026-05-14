@@ -1,0 +1,30 @@
+(test) C:\Users\Lenovo\Downloads\edge_vision_v2\edge_vision_v2>python scripts\predict.py --model exports\model.pth --folder image_test         
+                                                                                                                                               
+Model   : exports\model.pth                                                                                                                    
+Classes : ['NG', 'OK']                                                                                                                         
+Device  : cuda                                                                                                                                 
+Threshold: 50%                                                                                                                                 
+                                                                                                                                               
+Status File                                     Predict        Conf  Top classes                                                               
+------------------------------------------------------------------------------------------                                                     
+✓      bottle_broken_large_04.png               OK           58.9%  OK:59%  NG:41%                                                             
+✓      bottle_broken_large_05.png               NG           59.6%  NG:60%  OK:40%                                                             
+✓      bottle_broken_large_06.png               NG           80.9%  NG:81%  OK:19%                                                             
+✓      bottle_broken_small_01.png               OK           54.6%  OK:55%  NG:45%                                                             
+✓      bottle_broken_small_03.png               NG           65.8%  NG:66%  OK:34%                                                             
+✓      bottle_contamination_01.png              NG           52.2%  NG:52%  OK:48%                                                             
+✓      bottle_contamination_06.png              NG           71.3%  NG:71%  OK:29%                                                             
+✓      bottle_good_53.png                       OK           87.5%  OK:87%  NG:13%                                                             
+✓      bottle_good_54.png                       OK           88.1%  OK:88%  NG:12%                                                             
+✓      bottle_good_55.png                       OK           89.5%  OK:89%  NG:11%                                                             
+✓      bottle_good_68.png                       OK           81.5%  OK:82%  NG:18%                                                             
+✓      bottle_good_69.png                       OK           88.9%  OK:89%  NG:11%                                                             
+✓      bottle_good_70.png                       OK           81.9%  OK:82%  NG:18%                                                             
+✓      bottle_pattern_01.png                    NG           79.3%  NG:79%  OK:21%                                                             
+✓      bottle_pattern_02.png                    NG           88.3%  NG:88%  OK:12%                                                             
+✓      bottle_pattern_03.png                    NG           83.9%  NG:84%  OK:16%                                                             
+✓      bottle_pattern_08.png                    NG           84.5%  NG:85%  OK:15%                                                             
+✓      bottle_pattern_09.png                    NG           80.1%  NG:80%  OK:20%                                                             
+✓      bottle_pattern_10.png                    NG           82.4%  NG:82%  OK:18%                                                             
+------------------------------------------------------------------------------------------                                                     
+Total: 19 ảnh | Above threshold (50%): 19/19                             

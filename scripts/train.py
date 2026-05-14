@@ -52,14 +52,20 @@ class EarlyStopping:
         self.counter    = 0
         self.best_acc   = 0.0
         self.should_stop = False
+        self.best_loss  = float("inf")
 
-    def step(self, val_acc: float) -> bool:
+    def step(self, val_acc: float, val_lost: float) -> bool:
         """
         Trả về True nếu val_acc tốt hơn (nên save model).
         Cập nhật counter và should_stop.
         """
         if val_acc > self.best_acc:
             self.best_acc  = val_acc
+            self.counter   = 0
+            return True  # improved → save
+        elif val_acc == self.best_acc and val_lost < self.best_loss:
+            # Nếu acc bằng nhau, ưu tiên loss thấp hơn
+            self.best_loss = val_lost
             self.counter   = 0
             return True  # improved → save
         else:
@@ -208,7 +214,7 @@ def main(args):
 
         if val_loader:
             val_loss, val_acc = evaluate(model, val_loader, criterion, device)
-            improved = early_stopping.step(val_acc)
+            improved = early_stopping.step(val_acc, val_loss)
 
             if improved:
                 model.save(str(output_path), class_names=class_names)

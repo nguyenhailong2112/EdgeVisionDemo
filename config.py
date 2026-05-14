@@ -25,7 +25,7 @@ train_transform = transforms.Compose([
     transforms.Resize((CROP_SIZE, CROP_SIZE)),
     transforms.RandomCrop(IMAGE_SIZE),
     transforms.RandomHorizontalFlip(),
-    transforms.ColorJitter(brightness=0.2, contrast=0.2),
+    transforms.ColorJitter(brightness=0.2, contrast=0.2, saturation=0.2, hue=0.05),
     transforms.ToTensor(),
     transforms.Normalize(mean=_MEAN, std=_STD),
 ])

@@ -1,0 +1,156 @@
+                                                                                                                
+(test) C:\Users\Lenovo\Downloads\edge_vision_v2\edge_vision_v2>python scripts\train.py --data_dir ./dataset_ok_ng_4 --epochs 30 --lr 1e-4 --unfreeze_from 10                                                                                                                                  
+                                                                                                                                               
+                                                                                                                                               
+=======================================================                                                                                        
+  EdgeVision V2 Trainer                                                                                                                        
+  Device  : cuda                                                                                                                               
+  Data    : ./dataset_ok_ng_4                                                                                                                  
+  Epochs  : 30  |  LR: 0.0001  |  Patience: 10                                                                                                 
+=======================================================                                                                                        
+                                                                                                                                               
+  Classes (2): ['NG', 'OK']                                                                                                                    
+  Train   : 60 ảnh                                                                                                                             
+  Val     : 10 ảnh                                                                                                                             
+                                                                                                                                               
+[Freeze] Backbone unfreeze từ layer 10 trở đi                                                                                                  
+                                                                                                                                               
+  Params:                                                                                                                                      
+  Total     :    928,162                                                                                                                       
+  Trainable :    645,794  (69.6%)                                                                                                              
+  Frozen    :    282,368  (30.4%)                                                                                                              
+                                                                                                                                               
+ Epoch | Train Loss | Train Acc | Val Loss | Val Acc |            |  Time                                                                      
+---------------------------------------------------------------------------                                                                    
+     1 |     0.6488 |     68.3% |   0.6540 |   50.0% | ← best ✓   | 19.4s                                                                      
+     2 |     0.5490 |     80.0% |   0.6111 |   60.0% | ← best ✓   | 15.5s                                                                      
+     3 |     0.4905 |     76.7% |   0.5279 |   70.0% | ← best ✓   | 16.3s                                                                      
+     4 |     0.4034 |     80.0% |   0.3937 |   80.0% | ← best ✓   | 14.0s                                                                      
+     5 |     0.4324 |     76.7% |   0.2997 |  100.0% | ← best ✓   | 15.9s                                                                      
+     6 |     0.3320 |     83.3% |   0.2458 |  100.0% |            | 14.9s                                                                      
+     7 |     0.3348 |     85.0% |   0.1889 |  100.0% |            | 12.4s                                                                      
+     8 |     0.3766 |     80.0% |   0.1592 |  100.0% |            | 18.5s                                                                      
+     9 |     0.3814 |     80.0% |   0.1545 |  100.0% |            | 13.1s                                                                      
+    10 |     0.3279 |     81.7% |   0.1194 |  100.0% |            | 15.2s                                                                      
+    11 |     0.3170 |     88.3% |   0.1020 |  100.0% |            | 16.4s                                                                      
+    12 |     0.3066 |     83.3% |   0.0829 |  100.0% |            | 15.4s                                                                      
+    13 |     0.2486 |     86.7% |   0.0725 |  100.0% |            | 16.7s                                                                      
+    14 |     0.3118 |     88.3% |   0.0649 |  100.0% |            | 17.1s                                                                      
+    15 |     0.3361 |     90.0% |   0.0616 |  100.0% |            | 13.4s                                                                      
+                                                                                                                                               
+[Early Stop] Val acc không tăng sau 10 epochs. Dừng tại epoch 15.                                                                              
+---------------------------------------------------------------------------                                                                    
+                                                                                                                                               
+[Done] Model saved → exports\model.pth                                                                                                         
+[Done] Best Val Acc: 100.0%                                                                                                                    
+                                                                                                                                               
+(test) C:\Users\Lenovo\Downloads\edge_vision_v2\edge_vision_v2>python scripts\predict.py --model exports\model.pth --folder /dataset_ok_ng_4\val\OK                                                                                                                                           
+                                                                                                                                               
+Model   : exports\model.pth                                                                                                                    
+Classes : ['NG', 'OK']                                                                                                                         
+Device  : cuda                                                                                                                                 
+Threshold: 50%                                                                                                                                 
+                                                                                                                                               
+Status File                                     Predict        Conf  Top classes                                                               
+------------------------------------------------------------------------------------------                                                     
+Không tìm thấy ảnh trong \dataset_ok_ng_4\val\OK                                                                                               
+                                                                                                                                               
+(test) C:\Users\Lenovo\Downloads\edge_vision_v2\edge_vision_v2>python scripts\predict.py --model exports\model.pth --folder /dataset_ok_ng_4\val\OK                       
+                                                                                                                                                                          
+Model   : exports\model.pth                                                                                                                                               
+Classes : ['NG', 'OK']                                                                                                                                                    
+Device  : cuda                                                                                                                                                            
+Threshold: 50%                                                                                                                                                            
+                                                                                                                                                                          
+Status File                                     Predict        Conf  Top classes                                                                                          
+------------------------------------------------------------------------------------------                                                                                
+Không tìm thấy ảnh trong \dataset_ok_ng_4\val\OK                                                                                                                          
+                                                                                                                                                                          
+(test) C:\Users\Lenovo\Downloads\edge_vision_v2\edge_vision_v2>python scripts\predict.py --model exports\model.pth --folder ./dataset_ok_ng_4\val\OK                      
+                                                                                                                                                                          
+Model   : exports\model.pth                                                                                                                                               
+Classes : ['NG', 'OK']                                                                                                                                                    
+Device  : cuda                                                                                                                                                            
+Threshold: 50%                                                                                                                                                            
+                                                                                                                                                                          
+Status File                                     Predict        Conf  Top classes                                                                                          
+------------------------------------------------------------------------------------------                                                                                
+✓      bottle_good_21.png                       OK           84.0%  OK:84%  NG:16%                                                                                        
+✓      bottle_good_22.png                       OK           79.9%  OK:80%  NG:20%                                                                                        
+✓      bottle_good_23.png                       OK           81.0%  OK:81%  NG:19%                                                                                        
+✓      bottle_good_24.png                       OK           79.5%  OK:80%  NG:20%                                                                                        
+✓      bottle_good_25.png                       OK           81.9%  OK:82%  NG:18%                                                                                        
+------------------------------------------------------------------------------------------                                                                                
+Total: 5 ảnh | Above threshold (50%): 5/5                                                                                                                                 
+                                                                                                                                                                          
+                                                                                                                                                                          
+(test) C:\Users\Lenovo\Downloads\edge_vision_v2\edge_vision_v2>python scripts\predict.py --model exports\model.pth --folder ./dataset_ok_ng_4\val\NG                      
+                                                                                                                                                                          
+Model   : exports\model.pth                                                                                                                                               
+Classes : ['NG', 'OK']                                                                                                                                                    
+Device  : cuda                                                                                                                                                            
+Threshold: 50%                                                                                                                                                            
+                                                                                                                                                                          
+Status File                                     Predict        Conf  Top classes                                                                                          
+------------------------------------------------------------------------------------------                                                                                
+✓      bottle_broken_large_01.png               NG           68.4%  NG:68%  OK:32%                                                                                        
+✓      bottle_broken_large_02.png               NG           74.2%  NG:74%  OK:26%                                                                                        
+✓      bottle_broken_large_03.png               NG           88.8%  NG:89%  OK:11%                                                                                        
+✓      bottle_broken_large_04.png               NG           58.2%  NG:58%  OK:42%                                                                                        
+✓      bottle_broken_large_05.png               NG           53.9%  NG:54%  OK:46%                                                                                        
+------------------------------------------------------------------------------------------                                                                                
+Total: 5 ảnh | Above threshold (50%): 5/5                                                                                                                                 
+                                                                                                                                                                          
+                                                                                                                                                                          
+(test) C:\Users\Lenovo\Downloads\edge_vision_v2\edge_vision_v2>python scripts\predict.py --model exports\model.pth --folder ./image_test                                  
+                                                                                                                                               
+Model   : exports\model.pth                                                                                                                    
+Classes : ['NG', 'OK']                                                                                                                         
+Device  : cuda                                                                                                                                 
+Threshold: 50%                                                                                                                                 
+                                                                                                                                               
+Status File                                     Predict        Conf  Top classes                                                               
+------------------------------------------------------------------------------------------                                                     
+✓      bottle_broken_large_01.png               NG           85.7%  NG:86%  OK:14%                                                             
+✓      bottle_broken_large_02.png               NG           80.3%  NG:80%  OK:20%                                                             
+✓      bottle_broken_large_03.png               NG           88.8%  NG:89%  OK:11%                                                             
+✓      bottle_broken_large_08.png               NG           71.1%  NG:71%  OK:29%                                                             
+✓      bottle_broken_large_09.png               NG           56.9%  NG:57%  OK:43%                                                             
+✓      bottle_broken_large_10.png               NG           64.9%  NG:65%  OK:35%                                                             
+✓      bottle_good_53.png                       OK           82.4%  OK:82%  NG:18%                                                             
+✓      bottle_good_54.png                       OK           83.3%  OK:83%  NG:17%                                                             
+✓      bottle_good_55.png                       OK           85.8%  OK:86%  NG:14%                                                             
+------------------------------------------------------------------------------------------                                                     
+Total: 9 ảnh | Above threshold (50%): 9/9                                                                                                      
+                                                                                                                                               
+                                                                                                                                               
+(test) C:\Users\Lenovo\Downloads\edge_vision_v2\edge_vision_v2>python scripts\predict.py --model exports\model.pth --folder ./image_test       
+                                                                                                                                               
+Model   : exports\model.pth                                                                                                                    
+Classes : ['NG', 'OK']                                                                                                                         
+Device  : cuda                                                                                                                                 
+Threshold: 50%                                                                                                                                 
+                                                                                                                                               
+Status File                                     Predict        Conf  Top classes                                                               
+------------------------------------------------------------------------------------------                                                     
+✓      bottle_broken_large_01.png               NG           85.7%  NG:86%  OK:14%                                                             
+✓      bottle_broken_large_02.png               NG           80.3%  NG:80%  OK:20%                                                             
+✓      bottle_broken_large_03.png               NG           88.8%  NG:89%  OK:11%                                                             
+✓      bottle_broken_large_04.png               NG           61.1%  NG:61%  OK:39%                                                             
+✓      bottle_broken_large_05.png               NG           59.7%  NG:60%  OK:40%                                                             
+✓      bottle_broken_large_06.png               NG           79.9%  NG:80%  OK:20%                                                             
+✓      bottle_broken_large_08.png               NG           71.1%  NG:71%  OK:29%                                                             
+✓      bottle_broken_large_09.png               NG           56.9%  NG:57%  OK:43%                                                             
+✓      bottle_broken_large_10.png               NG           64.9%  NG:65%  OK:35%                                                             
+✓      bottle_broken_small_01.png               OK           56.6%  OK:57%  NG:43%                                                             
+✓      bottle_broken_small_03.png               NG           61.5%  NG:61%  OK:39%                                                             
+✓      bottle_contamination_01.png              OK           74.4%  OK:74%  NG:26%                                                             
+✓      bottle_contamination_06.png              OK           75.9%  OK:76%  NG:24%                                                             
+✓      bottle_good_53.png                       OK           82.4%  OK:82%  NG:18%                                                             
+✓      bottle_good_54.png                       OK           83.3%  OK:83%  NG:17%                                                             
+✓      bottle_good_55.png                       OK           85.8%  OK:86%  NG:14%                                                             
+✓      bottle_good_68.png                       OK           77.4%  OK:77%  NG:23%                                                             
+✓      bottle_good_69.png                       OK           82.8%  OK:83%  NG:17%                                                             
+✓      bottle_good_70.png                       OK           81.1%  OK:81%  NG:19%                                                             
+------------------------------------------------------------------------------------------                                                     
+Total: 19 ảnh | Above threshold (50%): 19/19       

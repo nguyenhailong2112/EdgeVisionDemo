@@ -1,0 +1,91 @@
+                                                                                                         
+(test) C:\Users\Lenovo\Downloads\edge_vision_v2\edge_vision_v2>python scripts\train.py --data_dir ./dataset\dataset_ok_ng_5 --epochs 30 --lr 1e-4 --unfreeze_from 10                                                                                                                          
+                                                                                                                                               
+=======================================================                                                                                        
+  EdgeVision V2 Trainer                                                                                                                        
+  Device  : cuda                                                                                                                               
+  Data    : ./dataset\dataset_ok_ng_5                                                                                                          
+  Epochs  : 30  |  LR: 0.0001  |  Patience: 10                                                                                                 
+=======================================================                                                                                        
+                                                                                                                                               
+  Classes (2): ['NG', 'OK']                                                                                                                    
+  Train   : 22 ảnh                                                                                                                             
+  Val     : 11 ảnh                                                                                                                             
+                                                                                                                                               
+[Freeze] Backbone unfreeze từ layer 10 trở đi                                                                                                  
+                                                                                                                                               
+  Params:                                                                                                                                      
+  Total     :    928,162                                                                                                                       
+  Trainable :    645,794  (69.6%)                                                                                                              
+  Frozen    :    282,368  (30.4%)                                                                                                              
+                                                                                                                                               
+ Epoch | Train Loss | Train Acc | Val Loss | Val Acc |            |  Time                                                                      
+---------------------------------------------------------------------------                                                                    
+     1 |     0.7072 |     50.0% |   0.7360 |   54.5% | ← best ✓   | 15.1s                                                                      
+     2 |     0.6845 |     54.5% |   0.7287 |   54.5% | ← best ✓   | 16.7s                                                                      
+     3 |     0.6575 |     68.2% |   0.7150 |   45.5% |            | 17.1s                                                                      
+     4 |     0.6367 |     81.8% |   0.7018 |   27.3% |            | 14.4s                                                                      
+     5 |     0.6142 |     72.7% |   0.6910 |   45.5% |            | 13.1s                                                                      
+     6 |     0.5848 |     81.8% |   0.6807 |   54.5% | ← best ✓   | 12.5s                                                                      
+     7 |     0.5552 |     72.7% |   0.6629 |   54.5% | ← best ✓   | 16.5s                                                                      
+     8 |     0.4263 |    100.0% |   0.6617 |   54.5% | ← best ✓   | 14.9s                                                                      
+     9 |     0.5638 |     68.2% |   0.6580 |   45.5% |            | 18.8s                                                                      
+    10 |     0.5088 |     77.3% |   0.6179 |   63.6% | ← best ✓   | 17.0s                                                                      
+    11 |     0.5387 |     54.5% |   0.6125 |   63.6% | ← best ✓   | 11.9s                                                                      
+    12 |     0.4509 |     86.4% |   0.5909 |   63.6% | ← best ✓   | 16.9s                                                                      
+    13 |     0.3967 |     90.9% |   0.5660 |   72.7% | ← best ✓   | 11.4s                                                                      
+    14 |     0.5709 |     63.6% |   0.5557 |   72.7% | ← best ✓   | 10.6s                                                                      
+    15 |     0.5558 |     68.2% |   0.5247 |   72.7% | ← best ✓   | 15.1s                                                                      
+    16 |     0.4200 |     81.8% |   0.5031 |   81.8% | ← best ✓   | 19.1s                                                                      
+    17 |     0.4555 |     72.7% |   0.4754 |   81.8% | ← best ✓   | 19.3s                                                                      
+    18 |     0.5371 |     68.2% |   0.4638 |   81.8% | ← best ✓   | 11.8s                                                                      
+    19 |     0.5187 |     68.2% |   0.4364 |   81.8% | ← best ✓   | 11.9s                                                                      
+    20 |     0.3977 |     77.3% |   0.4174 |   81.8% | ← best ✓   | 11.0s                                                                      
+    21 |     0.4305 |     77.3% |   0.4015 |   90.9% | ← best ✓   | 11.9s                                                                      
+    22 |     0.5181 |     68.2% |   0.3895 |   90.9% | ← best ✓   | 13.6s                                                                      
+    23 |     0.4577 |     77.3% |   0.3775 |   90.9% | ← best ✓   | 17.9s                                                                      
+    24 |     0.5504 |     63.6% |   0.3601 |   90.9% | ← best ✓   | 18.3s                                                                      
+    25 |     0.5020 |     72.7% |   0.3493 |   90.9% | ← best ✓   | 10.4s                                                                      
+    26 |     0.3381 |     81.8% |   0.3442 |   90.9% | ← best ✓   | 17.1s                                                                      
+    27 |     0.3111 |     86.4% |   0.3371 |   90.9% | ← best ✓   | 11.5s                                                                      
+    28 |     0.5169 |     63.6% |   0.3322 |   90.9% | ← best ✓   | 15.0s                                                                      
+    29 |     0.5711 |     63.6% |   0.3271 |   90.9% | ← best ✓   | 17.0s                                                                      
+    30 |     0.5187 |     72.7% |   0.3203 |   90.9% | ← best ✓   | 16.2s                                                                      
+---------------------------------------------------------------------------                                                                    
+                                                                                                                                               
+[Done] Model saved → exports\model.pth                                                                                                         
+[Done] Best Val Acc: 90.9%                                                                                                                     
+                                                                                                                                               
+(test) C:\Users\Lenovo\Downloads\edge_vision_v2\edge_vision_v2>python scripts\predict.py --model exports\model.pth --folder test_data\image_test_ok_ng                                                                                                                                        
+                                                                                                                                               
+Model   : exports\model.pth                                                                                                                    
+Classes : ['NG', 'OK']                                                                                                                         
+Device  : cuda                                                                                                                                 
+Threshold: 50%                                                                                                                                 
+                                                                                                                                               
+Status File                                     Predict        Conf  Top classes                                                               
+------------------------------------------------------------------------------------------                                                     
+✓      bottle_broken_large_04.png               OK           51.5%  OK:52%  NG:48%                                                             
+✓      bottle_broken_large_05.png               NG           71.2%  NG:71%  OK:29%                                                             
+✓      bottle_broken_large_06.png               NG           89.2%  NG:89%  OK:11%                                                             
+✓      bottle_broken_small_01.png               NG           66.6%  NG:67%  OK:33%                                                             
+✓      bottle_broken_small_03.png               NG           77.5%  NG:78%  OK:22%                                                             
+✓      bottle_contamination_01.png              NG           66.4%  NG:66%  OK:34%                                                             
+✓      bottle_contamination_06.png              NG           78.0%  NG:78%  OK:22%                                                             
+✓      bottle_good_53.png                       OK           89.8%  OK:90%  NG:10%                                                             
+✓      bottle_good_54.png                       OK           88.7%  OK:89%  NG:11%                                                             
+✓      bottle_good_55.png                       OK           84.0%  OK:84%  NG:16%                                                             
+✓      bottle_good_68.png                       OK           81.2%  OK:81%  NG:19%                                                             
+✓      bottle_good_69.png                       OK           88.2%  OK:88%  NG:12%                                                             
+✓      bottle_good_70.png                       OK           88.3%  OK:88%  NG:12%                                                             
+✓      bottle_pattern_01.png                    NG           92.1%  NG:92%  OK:8%                                                              
+✓      bottle_pattern_02.png                    NG           93.7%  NG:94%  OK:6%                                                              
+✓      bottle_pattern_03.png                    NG           86.1%  NG:86%  OK:14%                                                             
+✓      bottle_pattern_08.png                    NG           83.8%  NG:84%  OK:16%                                                             
+✓      bottle_pattern_09.png                    NG           81.6%  NG:82%  OK:18%                                                             
+✓      bottle_pattern_10.png                    NG           81.3%  NG:81%  OK:19%                                                             
+------------------------------------------------------------------------------------------                                                     
+Total: 19 ảnh | Above threshold (50%): 19/19                                                                                                   
+                                                                                                                                               
+                                                                                                                                               
+(test) C:\Users\Lenovo\Downloads\edge_vision_v2\edge_vision_v2>
